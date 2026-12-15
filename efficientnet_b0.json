@@ -1,0 +1,1 @@
+{"fp32_top1": 99.17670189235685, "int8_top1": 49.98771196854264, "fp32_mb": 16.199573, "int8_mb": 4.856508, "delta": 49.188989923814205, "method": "minmax", "reduce_range": false, "calib_n": 100}
