@@ -2,7 +2,7 @@
  "meta": {
   "torch": "2.14.1+cu130",
   "timm": "1.0.31",
-  "python": "3.13.16",
+  "python": "3.13.18",
   "gpu": "Tesla T4",
   "seeds": [
    0,
@@ -16,7 +16,7 @@
    "calib": 500
   },
   "ablation_val_n": 2000,
-  "date": "2026-12-05"
+  "date": "2026-12-16"
  },
  "split": {
   "n_images": 54305,
@@ -52,37 +52,45 @@
   },
   "efficientnet_b0": {
    "top1": [
-    99.17670189235685,
-    0.0
+    99.20537396575736,
+    0.030924201012827862
    ],
    "f1": [
-    98.82289325036298,
-    0.0
+    98.81461305051776,
+    0.014286786453874576
    ],
    "size_mb": 16.518895,
    "params_m": 4.056226,
    "best_epoch": [
+    15,
+    14,
     15
    ],
    "epochs_run": [
+    19,
+    18,
     19
    ]
   },
   "mobilevit_s": {
    "top1": [
-    98.96780535758171,
-    0.0
+    99.0046694519538,
+    0.03686409437208482
    ],
    "f1": [
-    98.52276840171861,
-    0.0
+    98.52242476901692,
+    0.0068444356350217785
    ],
    "size_mb": 20.018641,
    "params_m": 4.96199,
    "best_epoch": [
-    20
+    20,
+    20,
+    18
    ],
    "epochs_run": [
+    20,
+    20,
     20
    ]
   }
@@ -107,16 +115,16 @@
   },
   "efficientnet_b0": {
    "top1": [
-    96.89112804128779,
-    0.0
+    96.94028016711722,
+    0.1534774637109516
    ],
    "f1": [
-    96.09895492412917,
-    0.0
+    96.08973642159401,
+    0.45030371712791134
    ],
    "delta": [
-    2.28557385106906,
-    0.0
+    2.265093798640128,
+    0.13023767588748006
    ],
    "size_mb": 4.808247,
    "cr": 3.435533781854385,
@@ -124,16 +132,16 @@
   },
   "mobilevit_s": {
    "top1": [
-    79.25780289997543,
-    0.0
+    75.52633734742362,
+    4.420794724456342
    ],
    "f1": [
-    75.10123087167217,
-    0.0
+    71.19929056473602,
+    4.838211480122374
    ],
    "delta": [
-    19.71000245760628,
-    0.0
+    23.478332104530185,
+    4.431694061981953
    ],
    "size_mb": 18.522997,
    "cr": 1.0807452487305373,
@@ -150,51 +158,157 @@
    "hist_1000": 7.449999999999998
   },
   "efficientnet_b0": {
-   "minmax_100": 50.55,
-   "minmax_500": 55.949999999999996,
-   "minmax_1000": 60.15,
-   "hist_100": 2.1499999999999915,
-   "hist_500": 2.5,
-   "hist_1000": 3.9000000000000057
+   "minmax_100": 43.949999999999996,
+   "minmax_500": 50.56666666666667,
+   "minmax_1000": 53.050000000000004,
+   "hist_100": 2.9833333333333294,
+   "hist_500": 2.6000000000000036,
+   "hist_1000": 3.733333333333339
   },
   "mobilevit_s": {
-   "minmax_100": 79.05,
-   "minmax_500": 82.85,
-   "minmax_1000": 78.75,
-   "hist_100": 25.25,
-   "hist_500": 20.400000000000006,
-   "hist_1000": 22.200000000000003
+   "minmax_100": 80.31666666666666,
+   "minmax_500": 82.05,
+   "minmax_1000": 81.05,
+   "hist_100": 26.7,
+   "hist_500": 23.58333333333334,
+   "hist_1000": 26.61666666666667
   }
  },
  "ort": {
   "mobilenetv3_large_100": {
    "fp32_top1": 98.78348488572131,
-   "int8_top1": 89.7272057016466,
+   "int8_top1": 91.2509216023593,
    "fp32_mb": 16.989996,
-   "int8_mb": 4.7408,
-   "delta": 9.056279184074711
+   "int8_mb": 4.740815,
+   "delta": 7.532563283362009,
+   "method": "percentile",
+   "reduce_range": false,
+   "calib_n": 100
   },
   "efficientnet_b0": {
    "fp32_top1": 99.17670189235685,
-   "int8_top1": 49.98771196854264,
+   "int8_top1": 96.23986237404768,
    "fp32_mb": 16.199573,
-   "int8_mb": 4.856508,
-   "delta": 49.188989923814205,
-   "method": "entropy",
+   "int8_mb": 4.856528,
+   "delta": 2.9368395183091707,
+   "method": "percentile",
    "reduce_range": false,
    "calib_n": 100
   },
   "mobilevit_s": {
    "fp32_top1": 98.96780535758171,
-   "int8_top1": 51.658884246743675,
+   "int8_top1": 73.05234701400836,
    "fp32_mb": 19.97507,
-   "int8_mb": 5.903927,
-   "delta": 47.308921110838035,
-   "method": "entropy",
+   "int8_mb": 5.903955,
+   "delta": 25.91545834357335,
+   "method": "percentile",
+   "reduce_range": false,
    "calib_n": 25
   }
  },
  "bench": [
+  {
+   "median_ms": 8.532956499948341,
+   "p95_ms": 21.7170323002847,
+   "mean_ms": 10.100756074974015,
+   "peak_rss_mb": 112.5078125,
+   "device": "Colab CPU 2 threads (percentile INT8)",
+   "model": "mobilenetv3_large_100",
+   "precision": "fp32",
+   "threads": 2,
+   "n": 1000,
+   "warmup": 50,
+   "batch": 1,
+   "input": "1x3x224x224",
+   "provider": "CPUExecutionProvider",
+   "onnxruntime": "1.32.0",
+   "size_mb": 16.989996
+  },
+  {
+   "median_ms": 13.278849499783973,
+   "p95_ms": 38.12098909997985,
+   "mean_ms": 17.817077355997753,
+   "peak_rss_mb": 80.54296875,
+   "device": "Colab CPU 2 threads (percentile INT8)",
+   "model": "mobilenetv3_large_100",
+   "precision": "int8",
+   "threads": 2,
+   "n": 1000,
+   "warmup": 50,
+   "batch": 1,
+   "input": "1x3x224x224",
+   "provider": "CPUExecutionProvider",
+   "onnxruntime": "1.32.0",
+   "size_mb": 4.740815
+  },
+  {
+   "median_ms": 17.65604899992468,
+   "p95_ms": 50.85441794999497,
+   "mean_ms": 24.205736983979477,
+   "peak_rss_mb": 126.1015625,
+   "device": "Colab CPU 2 threads (percentile INT8)",
+   "model": "efficientnet_b0",
+   "precision": "fp32",
+   "threads": 2,
+   "n": 1000,
+   "warmup": 50,
+   "batch": 1,
+   "input": "1x3x224x224",
+   "provider": "CPUExecutionProvider",
+   "onnxruntime": "1.32.0",
+   "size_mb": 16.199573
+  },
+  {
+   "median_ms": 25.514236000162782,
+   "p95_ms": 69.86988464968817,
+   "mean_ms": 33.31883448599365,
+   "peak_rss_mb": 87.734375,
+   "device": "Colab CPU 2 threads (percentile INT8)",
+   "model": "efficientnet_b0",
+   "precision": "int8",
+   "threads": 2,
+   "n": 1000,
+   "warmup": 50,
+   "batch": 1,
+   "input": "1x3x224x224",
+   "provider": "CPUExecutionProvider",
+   "onnxruntime": "1.32.0",
+   "size_mb": 4.856528
+  },
+  {
+   "median_ms": 48.093239499849005,
+   "p95_ms": 130.28383029995894,
+   "mean_ms": 64.354856699003,
+   "peak_rss_mb": 122.68359375,
+   "device": "Colab CPU 2 threads (percentile INT8)",
+   "model": "mobilevit_s",
+   "precision": "fp32",
+   "threads": 2,
+   "n": 1000,
+   "warmup": 50,
+   "batch": 1,
+   "input": "1x3x224x224",
+   "provider": "CPUExecutionProvider",
+   "onnxruntime": "1.32.0",
+   "size_mb": 19.97507
+  },
+  {
+   "median_ms": 64.48209749987655,
+   "p95_ms": 166.23173595025946,
+   "mean_ms": 84.17302041299352,
+   "peak_rss_mb": 94.8984375,
+   "device": "Colab CPU 2 threads (percentile INT8)",
+   "model": "mobilevit_s",
+   "precision": "int8",
+   "threads": 2,
+   "n": 1000,
+   "warmup": 50,
+   "batch": 1,
+   "input": "1x3x224x224",
+   "provider": "CPUExecutionProvider",
+   "onnxruntime": "1.32.0",
+   "size_mb": 5.903955
+  },
   {
    "median_ms": 7.061418500143191,
    "p95_ms": 8.60757999953421,
